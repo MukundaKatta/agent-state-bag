@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -64,24 +63,38 @@ class StateBag:
         return f"StateBag({self._store!r})"
 
     def get(self, key: str, default: Any = None) -> Any:
+        """Return the value for ``key`` if present, else ``default``."""
         return self._store.get(key, default)
 
     def set(self, key: str, value: Any) -> None:
+        """Set ``key`` to ``value`` (method form of ``state[key] = value``)."""
         self._store[key] = value
 
     def pop(self, key: str, *args: Any) -> Any:
+        """Remove ``key`` and return its value.
+
+        Accepts an optional default (like ``dict.pop``); raises ``KeyError``
+        if ``key`` is missing and no default is given.
+        """
         return self._store.pop(key, *args)
 
     def keys(self):
+        """Return a view of the state's keys."""
         return self._store.keys()
 
     def values(self):
+        """Return a view of the state's values."""
         return self._store.values()
 
     def items(self):
+        """Return a view of the state's ``(key, value)`` pairs."""
         return self._store.items()
 
     def update(self, other: dict[str, Any]) -> None:
+        """Shallow-update the state from ``other`` (``other`` wins on conflict).
+
+        Unlike :meth:`merge`, values are inserted by reference, not deep-copied.
+        """
         self._store.update(other)
 
     def clear(self) -> None:

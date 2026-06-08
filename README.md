@@ -81,6 +81,14 @@ state.reset_to(snap)   # revert
 state.merge({"new_key": "val"})  # other wins on conflict; deep-copied
 ```
 
+`merge` deep-copies the incoming values, so later mutations of the source dict
+won't leak into the bag. Use `update` instead if you want a plain, shallow
+`dict.update` (values stored by reference):
+
+```python
+state.update({"new_key": "val"})  # shallow; other wins on conflict
+```
+
 ## API
 
 ```python
@@ -120,6 +128,18 @@ class StateBag:
     @classmethod from_json(text) -> StateBag
     @classmethod load(path) -> StateBag
 ```
+
+## Development
+
+The test suite uses only the Python standard library (`unittest`) — no
+third-party dependencies are required to run it:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+CI runs the same suite across Python 3.10–3.13 on every push and pull request
+(see `.github/workflows/ci.yml`).
 
 ## License
 
